@@ -30,7 +30,7 @@ Amino acid identities at important positions and sites
 
 | Name              | Type                     | Default | Nullable | Children        | Parents         | Comment |
 | ----------------- | ------------------------ | ------- | -------- | --------------- | --------------- | ------- |
-|                   |                          |         |          |                 |                 | primary.key |
-|                   |                          |         |          |                 |                 |         | 
+| id                | uuid                     |         | false    |                 |                 | primary.key |
+|catalytic_nucelophile |                          |         |          |                 |                 |         | 
 |                   |                          |         |          |                 |                 |         |
 |                   |                          |         |          |                 |                 |         |
