@@ -31,6 +31,6 @@ Amino acid identities at important positions and sites
 | Name              | Type                     | Default | Nullable | Children        | Parents         | Comment |
 | ----------------- | ------------------------ | ------- | -------- | --------------- | --------------- | ------- |
 | id                | uuid                     |         | false    |                 |                 | primary.key |
-|catalytic_nucelophile |                          |         |          |                 |                 |         | 
+| catalytic_triad   | char[]                   |         | true     |                 |                 | nucleophile & acid & histidine        | 
 |                   |                          |         |          |                 |                 |         |
 |                   |                          |         |          |                 |                 |         |
