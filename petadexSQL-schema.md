@@ -24,3 +24,8 @@ The `Users` table stores user records.
 | sequence          | text                     |         | false    |                 |                 | Full ORF amino acid sequence |
 | created_at        | timestamp                |         | fase     |                 |                 | Auto     |
 
+### 'aa_pos'
+
+Amino acid identities at important positions and sites
+
+| Name\t|
