@@ -30,7 +30,7 @@ Amino acid identities at important positions and sites
 
 | Name              | Type                     | Default | Nullable | Children        | Parents         | Comment |
 | ----------------- | ------------------------ | ------- | -------- | --------------- | --------------- | ------- |
-| id                | uuid                     |         | false    |                 |                 | primary.key |
-| accession         | varchar(32)              |         | false    |                 |                 | GenBank / Logan Accession of the sequences |
-| sequence          | text                     |         | false    |                 |                 | Full ORF amino acid sequence |
-| created_at        | timestamp                |         | fase     |                 |                 | Auto     |
+|                   |                          |         |          |                 |                 | primary.key |
+|                   |                          |         |          |                 |                 |         | 
+|                   |                          |         |          |                 |                 |         |
+|                   |                          |         |          |                 |                 |         |
