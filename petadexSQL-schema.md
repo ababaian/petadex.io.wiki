@@ -31,7 +31,10 @@ Amino acid identities at important positions and sites
 | Name              | Type                     | Default | Nullable | Children        | Parents         | Comment |
 | ----------------- | ------------------------ | ------- | -------- | --------------- | --------------- | ------- |
 | id                | uuid                     |         | false    |                 |                 | primary.key |
+| accession         | varchar(32)              |         | false    |                 |                 | GenBank / Logan Accession of the sequences |
 | catalytic_triad   | char[]                   |         | true     |                 |                 | nucleophile & acid & histidine | 
 | subsite_I         | char[]                   |         | true     |                 |                 | residues that build the cleft |
 | subsite_II        | char[]                   |         | true     |                 |                 | predicted subsite to bind polymer|
 | subsite_x         | char[]                   |         | true     |                 |                 | predicted subsite to bind second bhet |
+| created_at        | timestamp                |         | fase     |                 |                 | Auto     |
+| last_modified_a   | timestamp                |         | fase     |                 |                 | Auto     |
