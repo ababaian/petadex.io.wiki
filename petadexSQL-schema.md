@@ -31,6 +31,7 @@ Amino acid identities at important positions and sites
 | Name              | Type                     | Default | Nullable | Children        | Parents         | Comment |
 | ----------------- | ------------------------ | ------- | -------- | --------------- | --------------- | ------- |
 | id                | uuid                     |         | false    |                 |                 | primary.key |
-| catalytic_triad   | char[]                   |         | true     |                 |                 | nucleophile & acid & histidine        | 
-|                   |                          |         |          |                 |                 |         |
-|                   |                          |         |          |                 |                 |         |
+| catalytic_triad   | char[]                   |         | true     |                 |                 | nucleophile & acid & histidine | 
+| subsite_I         | char[]                   |         | true     |                 |                 | residues that build the cleft |
+| subsite_II        | char[]                   |         | true     |                 |                 | predicted subsite to bind polymer|
+| subsite_x         | char[]                   |         | true     |                 |                 | predicted subsite to bind second bhet |
