@@ -9,69 +9,66 @@
 - Username: `TBD`
 - Password: `TBD`
 
+
+
+***
+
 # Petadex Database Schema
 
-Auto-generated on Fri Sep 12 16:55:39 UTC 2025
+Auto-generated on Wed Oct  8 16:26:15 UTC 2025
+
 
 ## Tables
 
 ### DOCKING_DATA Table
 
-**Description:** The outputted gibbs free energy of binding values from ligand docking
+**Description:** The table will contain the predicted conformation and gibbs free energy of binding for each run within a job.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | id  | integer | No | nextval('docking_data_id_seq'::regclass) |  |
- | gene | character varying(32) | No |  | Unique gene identifier: refers to 'gene_metadata'. |
- | docking_job | character varying(7) | No |  | Unique job identifier: refers to 'docking_metadata'. |
- | minimum | real | No |  | The minimum gibbs free energy of binding |
- | first_quantile | real | No |  | The first quantile of gibbs free energy of binding |
- | median | real | No |  | The median of gibbs free energy of binding |
- | third_quantile | real | No |  | The third quantile of gibbs free energy of binding |
- | maximum | real | No |  | The maximum of gibbs free energy of binding |
- | mean | real | No |  | The mean of gibbs free energy of binding |
- | 95th_quantile | real | No |  | The 95th quantile of gibbs free energy of binding |
- | date_entered | timestamp with time zone | No | now() | Auto |
+ | conformation | character varying | No |  |  |
+ | docking_job | character varying(7) | No |  |  |
+ | binding_energy | real | No |  |  |
+ | date_entered | timestamp with time zone | No | now() |  |
 
 
 ### DOCKING_METADATA Table
 
-**Description:** The docking job parameters
+**Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | software | ARRAY | No |  | A list of the software versions used in docking |
- | algorithm | ARRAY | No |  | The algorithm used to perform ligand docking |
- | substrate | ARRAY | No |  | The ligand docked |
- | gridbox_center | ARRAY | No |  | The [x,y,z] of the center of the gridbox |
- | gridbox_size | ARRAY | No |  | The size parameters of the gridbox: [x, y, z, spacing]. |
- | aligned_to | ARRAY | No |  | What pdb the receptor was aligned to. |
- | rigid_receptor | boolean | No |  | Was the receptor rigid or included flexible residues |
- | runs | integer | No |  | Number of runs performed |
- | ga_pop_size | integer | No |  | Parameter of the genetic algorithm |
- | ga_num_evals | integer | No |  | Parameter of the genetic algorithm |
- | ga_num_generations | integer | No |  | Parameter of the genetic algorithm |
- | smooth | real | No |  | Parameter of grid formation |
- | dielectric | real | No |  | Parameter of grid formation |
- | docking_job | character varying(7) | No |  | primary.key | Unique job identifier which has 2 letters (refers to the docking software) and 5 numbers (order of job).+
- ex. Ad00001 |
- | date_entered | timestamp with time zone | No | now() | Auto |
+ | docking_job | character varying(7) | No |  |  |
+ | receptor | character varying | Yes |  |  |
+ | ligand | character varying | Yes |  |  |
+ | grixbox_center | ARRAY | Yes |  |  |
+ | gridbox_size | ARRAY | Yes |  |  |
+ | aligned_to | character varying | Yes |  |  |
+ | rigid_receptor | boolean | Yes |  |  |
+ | software | character varying | Yes |  |  |
+ | algorithm | character varying | Yes |  |  |
+ | evaluations | integer | Yes |  |  |
+ | script | character varying | Yes |  |  |
+ | date_entered | timestamp with time zone | No | now() |  |
+ | date_ran | timestamp with time zone | Yes |  |  |
 
 
 ### FASTAA Table
 
-**Description:** Primary table for storing biological amino acid sequence data. 
+**Description:** Primary table for storing biological amino acid sequence data of wildtype and mutant enzymes.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | accession | character varying | No |  | Unique accession of the sequence |
- | sequence | character varying | Yes |  | Full ORF amino acid sequence |
- | source | character varying | Yes |  | Database containing the accession or script used to synthesize the sequence |
+ | accession | character varying | No |  | Unique sequence identifier |
+ | aa_sequence | character varying | Yes |  | Full ORF amino acid sequence |
+ | source | character varying | Yes |  | Database containing the accession or method of synthesis |
  | date_entered | timestamp with time zone | Yes | now() | Auto |
- | parent_accessions | character varying | Yes |  |  |
- | genotype | character varying | Yes |  |  |
- | genotype_description | character varying | Yes |  |  |
- | synthetic | boolean | Yes |  |  |
+ | genotype | character varying | Yes |  | HGVS nomenclature describing changes applied to the sequence |
+ | genotype_description | character varying | Yes |  | Brief description of the genotype / modifications applied to the sequence |
+ | synthetic | boolean | Yes |  | Is the sequence found within nature or synthetic |
+ | parent_accessions | ARRAY | Yes |  | The accessions used to synthesize the sequence |
+ | parent_genes | ARRAY | Yes |  | The genes used to synthesize the accession  |
+ | synonyms | ARRAY | Yes |  | Common names of the enzyme |
 
 
 ### GENE_METADATA Table
@@ -80,15 +77,15 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | gene | character varying | No |  | primary.key | Unique gene identifier. If the gene has a commonly used name, use that. Else, use an identifier with two letters (corresponding to the source) and 5 numbers corresponding to the order of synthesis from that source. Mutations are noted by _[mutation]. ex. = LG00001_[dTail] |
+ | gene | character varying | No |  | Unique gene identifier that is the common name of the gene or accession consisting of 2 letters (refers to the accession source) and 5 numbers (refers to order of synthesis) ex. LG00001 |
  | nickname | character varying | Yes |  | A common name for the gene that is randomly generated in the format of: adjective + noun. Automatically filled from nicknames_list. ex. DaffyDuck |
- | accession | character varying | Yes |  | The accession that refers to the database the nt sequence originated from |
+ | accession | character varying | Yes |  | The accession for the amino acid sequence of the gene |
  | orf_nt_sequence | character varying | Yes |  | The ORF nucleotide sequence |
  | left_homology_arm | character varying | Yes |  | The left homology arm used to insert the gene into the plasmid. |
  | right_homology_arm | character varying | Yes |  | The right homology arm used to insert the gene into the plasmid. |
  | batch | character varying | Yes |  | An identifier to the batch that the gene was ordered in. |
  | date_entered | timestamp with time zone | Yes | now() | Auto |
- | genetic_code | character varying | Yes |  |  |
+ | genetic_code | character varying | Yes |  | The organism that the gene was optimized for |
 
 
 ### INTERPRO_SCAN_RESULTS Table
@@ -153,26 +150,19 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
  | nickname | character varying | No |  |  |
 
 
-### PDB-SECONDARY_STRUCTURES Table
-
-**Description:** [Placeholder]
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | PDB_Name | character varying | No |  |  |
-
-
 ### PDB_ACCESSIONS Table
 
-**Description:** [Placeholder]
+**Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | URL | character varying | Yes |  |  |
- | accession | character varying(32) | Yes |  |  |
- | gene | character varying | No |  |  |
+ | pdb | character varying | No |  |  |
+ | accession | character varying | Yes |  |  |
  | technique | character varying | Yes |  |  |
- | date constructed | character varying | Yes |  |  |
+ | relaxed | boolean | Yes |  |  |
+ | model | integer | Yes |  |  |
+ | date_created | timestamp with time zone | Yes |  |  |
+ | date_entered | timestamp with time zone | No | now() |  |
 
 
 ### PLATE_DATA Table
@@ -182,8 +172,8 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | id | integer | No | nextval('plate_data_id_seq'::regclass) | primary.key |
- | gene | character varying | No |  | Unique gene identifier: refers to 'gene_metadata'. |
- | plate | character varying | No |  | Unique plate identifier: refers to 'plate_metadata'. |
+ | gene | character varying | No |  | Refers to the gene that was measured |
+ | plate | character varying | No |  | Refers to the plate identifier |
  | plasmid | character varying | Yes |  | Plasmid expressing the gene |
  | column | integer | Yes |  | Column of the well |
  | row | integer | Yes |  | Row of the well |
@@ -191,18 +181,19 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
  | readout_value | real | Yes |  | Measured value of the well |
  | colony_size | real | Yes |  | Size of the colony |
  | date_entered | timestamp with time zone | No | now() | Auto |
+ | measurement_type | character varying | Yes |  | The type of measurement the readout value corresponds to |
 
 
 ### PLATE_METADATA Table
 
-**Description:** Relevant metadata for each plate run, corresponds to plate_data
+**Description:** Relevant metadata for each plate assay, corresponds to plate_data
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | plate | character varying | No |  | primary.key | Unique plate identifier with 2 letters (refers to the assay name) and 5 numbers (refers to order of plate creation) ex. HA00001 |
- | exp_name | character varying | Yes |  | Name of the experiment |
+ | plate | character varying | No |  | Unique plate identifier with 2 letters (refers to the assay name) and 5 numbers (refers to order of plate creation) ex. HA00001 |
+ | exp_name | character varying | Yes |  | Name of the experiment the plate was included in |
  | exp_description | character varying | Yes |  | A brief description of the experiment |
- | media | character varying | No |  | Unique media identifier that explains the readout value |
+ | media | character varying | Yes |  | Unique media identifier |
  | timepoint_hours | real | Yes |  | Time read after pinning |
  | temp_celsius | real | Yes |  | Temperature of plate, if constant |
  | ph | real | Yes |  | pH of the media, if constant |
@@ -230,24 +221,21 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
  | p(signal) | double precision | Yes |  | Probability of the predicted signal type |
  | p(cleavage) | double precision | Yes |  | Probability of the predicted cleavage site |
  | script | text | Yes |  | Bash script used to automatically run the signal sequence prediction |
- | date_entered | timestamp with time zone | Yes |  | Automatically generated |
+ | date_entered | timestamp with time zone | Yes | now() | Automatically generated |
 
 
-### PREV_FASTAA Table
+### RECEPTOR_METADATA Table
 
-**Description:** Legacy FASTAA table [to be removed]
+**Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | id | integer | No | nextval('pilot_id_seq'::regclass) | primary.key |
- | accession | character varying(32) | No |  | GenBank / Logan Accession of the sequences |
- | sequence | text | No |  | Full ORF amino acid sequence |
- | date_entered | timestamp with time zone | No | now() | Auto |
- | s3_url | text | Yes |  |  |
- | source | character varying | Yes |  | The source of the accession, where the possible sources are:+
- database (ex. SRR)                                                                                  +
- script for synthesizing (ex. AR_250501.sh)                                                          +
- accession => mutated from a given accession |
+ | receptor | character varying(7) | No |  |  |
+ | accession | character varying | Yes |  |  |
+ | preparation_method | character varying | Yes |  |  |
+ | comments | character varying | Yes |  |  |
+ | date_created | timestamp with time zone | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes | now() |  |
 
 
 ### SEQ_COLLECTIONS Table
@@ -270,5 +258,3 @@ Auto-generated on Fri Sep 12 16:55:39 UTC 2025
  | pdb_id | text | Yes |  |  |
  | filename | text | Yes |  |  |
  | s3_url | text | Yes |  |  |
-
-
