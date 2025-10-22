@@ -11,14 +11,31 @@
 
 
 
-***
-
 # Petadex Database Schema
 
-Auto-generated on Wed Oct  8 16:26:15 UTC 2025
+Auto-generated on Wed Oct 22 20:04:08 UTC 2025
 
 
 ## Tables
+
+### AA_SEQ_FEATURES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | text | No |  |  |
+ | sequence | text | No |  |  |
+ | sequence_length | integer | Yes |  |  |
+ | created_at | timestamp without time zone | Yes | now() |  |
+ | mass | ARRAY | Yes |  |  |
+ | pi | ARRAY | Yes |  |  |
+ | inter | ARRAY | Yes |  |  |
+ | octan | ARRAY | Yes |  |  |
+ | hpath | ARRAY | Yes |  |  |
+ | pka | ARRAY | Yes |  |  |
+ | pkb | ARRAY | Yes |  |  |
+
 
 ### DOCKING_DATA Table
 
@@ -165,6 +182,18 @@ Auto-generated on Wed Oct  8 16:26:15 UTC 2025
  | date_entered | timestamp with time zone | No | now() |  |
 
 
+### PETADEX_LOGAN_MATCHES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | parent | text | Yes |  |  |
+ | child | text | Yes |  |  |
+ | identity | numeric | Yes |  |  |
+ | pval | numeric | Yes |  |  |
+
+
 ### PLATE_DATA Table
 
 **Description:** This table contains all of the output readings from plate assays.
@@ -247,6 +276,19 @@ Auto-generated on Wed Oct  8 16:26:15 UTC 2025
  | collection | text | No |  | primary.key | Experiment / collection name |
  | accession_list | ARRAY | No |  | All accessions within the collection ['{name}', '{name}', {...}] |
  | created_at | timestamp with time zone | No | now() | Auto |
+
+
+### SPATIAL_REF_SYS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | srid | integer | No |  |  |
+ | auth_name | character varying(256) | Yes |  |  |
+ | auth_srid | integer | Yes |  |  |
+ | srtext | character varying(2048) | Yes |  |  |
+ | proj4text | character varying(2048) | Yes |  |  |
 
 
 ### TEMP_PDB_URLS Table
