@@ -20,7 +20,7 @@ Auto-generated on Wed Oct 22 20:04:08 UTC 2025
 
 ### AA_SEQ_FEATURES Table
 
-**Description:** No description available
+**Description:** Contains per-residue physicochemical feature profiles for protein sequences. Each feature (mass, pi, hpath, pka, pkb, inter, octan) is stored as an array with one value per amino acid position, enabling protein characterization and machine learning analysis.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
