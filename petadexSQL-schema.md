@@ -9,7 +9,7 @@
 - Username: `TBD`
 - Password: `TBD`
 
-
+---
 
 # Petadex Database Schema
 
