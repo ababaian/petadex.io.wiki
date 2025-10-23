@@ -13,7 +13,7 @@
 
 # Petadex Database Schema
 
-Auto-generated on Wed Oct 22 20:04:08 UTC 2025
+Auto-generated on Thu Oct 23 15:01:01 UTC 2025
 
 
 ## Tables
@@ -300,3 +300,144 @@ Auto-generated on Wed Oct 22 20:04:08 UTC 2025
  | pdb_id | text | Yes |  |  |
  | filename | text | Yes |  |  |
  | s3_url | text | Yes |  |  |
+
+
+## Materialized Views
+
+### ACCESSION_ACTIVITY_VIEW Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | plasmid | character varying | Yes |  |  |
+ | readout_value | real | Yes |  |  |
+ | gene | character varying | Yes |  |  |
+ | plate | character varying | Yes |  |  |
+ | media | character varying | Yes |  |  |
+ | timepoint_hours | real | Yes |  |  |
+ | accession | character varying | Yes |  |  |
+ | aa_sequence | character varying | Yes |  |  |
+ | source | character varying | Yes |  |  |
+
+
+### LOGAN_MATCHES_WITH_SRA Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | child | text | Yes |  |  |
+ | parent | text | Yes |  |  |
+ | identity | numeric | Yes |  |  |
+ | pval | numeric | Yes |  |  |
+ | acc | text | Yes |  |  |
+ | sample_acc | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | sra_study | text | Yes |  |  |
+ | release_date | timestamp without time zone | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | collection_date_sam | date | Yes |  |  |
+ | geo_loc_name_country_calc | text | Yes |  |  |
+ | geo_loc_name_country_continent_calc | text | Yes |  |  |
+ | geo_loc_name_sam | text | Yes |  |  |
+
+
+### LOGAN_MATCHES_WITH_SRA_AND_TEMP Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | child | text | Yes |  |  |
+ | identity | numeric | Yes |  |  |
+ | pval | numeric | Yes |  |  |
+ | acc | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | sra_study | text | Yes |  |  |
+ | releasedate | timestamp without time zone | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | collection_date_sam | date | Yes |  |  |
+ | geo_loc_name_country_calc | text | Yes |  |  |
+ | geo_loc_name_country_continent_calc | text | Yes |  |  |
+ | geo_loc_name_sam | text | Yes |  |  |
+ | temperature | numeric | Yes |  |  |
+
+
+### WITH_BIOSAMPLE_TEMP_DATA Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | temperature | numeric | Yes |  |  |
+
+
+### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | Yes |  |  |
+ | aa_sequence | character varying | Yes |  |  |
+ | source | character varying | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes |  |  |
+ | genotype | character varying | Yes |  |  |
+ | genotype_description | character varying | Yes |  |  |
+ | synthetic | boolean | Yes |  |  |
+ | parent_accessions | character varying[] | Yes |  |  |
+ | parent_genes | character varying[] | Yes |  |  |
+ | synonyms | character varying[] | Yes |  |  |
+ | acc | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | sra_study | text | Yes |  |  |
+ | releasedate | timestamp without time zone | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | biosamplemodel_sam | text | Yes |  |  |
+ | collection_date_sam | date | Yes |  |  |
+ | geo_loc_name_country_calc | text | Yes |  |  |
+ | geo_loc_name_country_continent_calc | text | Yes |  |  |
+ | geo_loc_name_sam | text | Yes |  |  |
+ | biosam | text | Yes |  |  |
+ | attribute_name | text | Yes |  |  |
+ | attribute_value | text | Yes |  |  |
+ | lat_lon | geometry | Yes |  |  |
+ | elevation | numeric | Yes |  |  |
+ | country | text | Yes |  |  |
+ | biome | text | Yes |  |  |
+
+
+### WITH_SRA_METADATA Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | Yes |  |  |
+ | aa_sequence | character varying | Yes |  |  |
+ | source | character varying | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes |  |  |
+ | genotype | character varying | Yes |  |  |
+ | genotype_description | character varying | Yes |  |  |
+ | synthetic | boolean | Yes |  |  |
+ | parent_accessions | character varying[] | Yes |  |  |
+ | parent_genes | character varying[] | Yes |  |  |
+ | synonyms | character varying[] | Yes |  |  |
+ | acc | text | Yes |  |  |
+ | sample_acc | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | sra_study | text | Yes |  |  |
+ | release_date | timestamp without time zone | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | biosamplemodel_sam | text | Yes |  |  |
+ | collection_date_sam | date | Yes |  |  |
+ | geo_loc_name_country_calc | text | Yes |  |  |
+ | geo_loc_name_country_continent_calc | text | Yes |  |  |
+ | geo_loc_name_sam | text | Yes |  |  |
