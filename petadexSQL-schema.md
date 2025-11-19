@@ -13,7 +13,7 @@
 
 # Petadex Database Schema
 
-Auto-generated on Thu Oct 23 15:01:01 UTC 2025
+Auto-generated on Wed Nov 19 16:47:43 UTC 2025
 
 
 ## Tables
@@ -37,16 +37,72 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | pkb | ARRAY | Yes |  |  |
 
 
+### CHROMATOGRAPHY_DATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | chromatogram_id | character varying(7) | No |  | Accession that refers to the chromatogram / chromatography run. Has two letters that refers to the assay name and 5 letters that refers to the individual chromatograph in the assay.+
+ ex. HC00001 for the first run of the Halo Chromatography assay |
+ | retention_time_minutes | ARRAY | Yes |  | The outputted retention time in minutes. |
+ | relative_intensity | ARRAY | Yes |  | The outputted relative intensity for each given retention timepoint. |
+ | gene_id | text | Yes |  | The gene of the protein that is being expressed. Refers to "gene_metadata" |
+ | plasmid_id | text | Yes |  | Refers to the plasmid the gene was cloned into |
+ | experimental_condition_id | text | Yes |  | The conditions that the reaction took place in.                                                                                                                                           +
+ Refers to 'experimental_conditions' |
+ | methods | text | Yes |  | Refers to 'experimental_methods' |
+ | exp_id | character varying | Yes |  | Refers to 'experiment_metadata' |
+ | operator | text | Yes |  | Who was in charge of the plate |
+ | date_created | timestamp with time zone | Yes |  | When the reaction started |
+ | date_read | timestamp with time zone | Yes |  | When the sample was measured. |
+ | date_entered | timestamp with time zone | Yes | now() | Auto |
+
+
+### CHROMATOGRAPHY_PEAKS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | chromatograph_id | character varying(7) | No |  |  |
+ | product_identity | text | No |  |  |
+ | product_release_molar | real | Yes |  |  |
+ | product_molecular_weight | real | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes | now() |  |
+
+
+### DOCKING_ANALYSIS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | docking_job_id | character varying(12) | No |  | primary.key + foreign.key                                                          +
+                                                                                                                                       +
+ Refers to 'docking_data'. |
+ | conformation | real | No |  | primary.key                                                                                           +
+                                                                                                                                       +
+ The number of the conformation within the outputted docking pdbqt. |
+ | properties_script | text | No |  | primary.key                                                                                      +
+                                                                                                                                       +
+ The script used to perform the spatial property annotation. |
+ | binding_energy | real | Yes |  | The outputted gibbs free energy of binding for the protein-conformation complex. |
+ | spatial_properties | ARRAY | Yes |  | A list of spatial properties that describe the orientation and location of the conformation. |
+ | date_entered | timestamp with time zone | Yes | now() | Auto |
+
+
 ### DOCKING_DATA Table
 
 **Description:** The table will contain the predicted conformation and gibbs free energy of binding for each run within a job.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | conformation | character varying | No |  |  |
- | docking_job | character varying(7) | No |  |  |
- | binding_energy | real | No |  |  |
- | date_entered | timestamp with time zone | No | now() |  |
+ | docking_job_id | character varying | No |  | Accession for the docking conformation | letters refer to the software used, first set of numbers is the batch of conformations, second set of numbers refers to the conformation within the job |
+ | docking_batch_id | character varying | Yes |  | Accession of the docking job | refers to docking_metadata |
+ | date_entered | timestamp with time zone | Yes | now() | now() |
+ | pdb_id | character varying | Yes |  | The structure used as the receptor | refers to pdb_accessions |
+ | ligand_id | character varying | Yes |  | The ligand used for docking | refers to ligands |
 
 
 ### DOCKING_METADATA Table
@@ -55,19 +111,60 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | docking_job | character varying(7) | No |  |  |
- | receptor | character varying | Yes |  |  |
- | ligand | character varying | Yes |  |  |
- | grixbox_center | ARRAY | Yes |  |  |
- | gridbox_size | ARRAY | Yes |  |  |
- | aligned_to | character varying | Yes |  |  |
- | rigid_receptor | boolean | Yes |  |  |
- | software | character varying | Yes |  |  |
- | algorithm | character varying | Yes |  |  |
+ | docking_batch_id | character varying | No |  | Unique docking job identifier with 2 letters (refers to the assay name) and 5 numbers (refers to order of plate creation) ex. LS00001 |
+ | prepare_receptor | character varying | Yes |  | The structure used as the receptor | refers to pdb_accessions |
+ | prepare_ligand | character varying | Yes |  | The ligand used for docking | refers to ligands |
+ | gridbox_center | ARRAY | Yes |  | [x, y, z] of the gridbox used as the area for docking |
+ | gridbox_size | ARRAY | Yes |  | [x, y, z] of the size of the gridbox |
+ | rigid_receptor | boolean | Yes |  | Boolean if the receptor is rigid or includes flexible residues |
+ | software | character varying | Yes |  | The software used to calculate the docking |
+ | algorithm | character varying | Yes |  | Algorithm used to perform the docking |
+ | exhaustiveness | integer | Yes |  |  |
  | evaluations | integer | Yes |  |  |
- | script | character varying | Yes |  |  |
+ | procedure_script | character varying | Yes |  |  |
  | date_entered | timestamp with time zone | No | now() |  |
  | date_ran | timestamp with time zone | Yes |  |  |
+ | experiment_id | character varying | Yes |  |  |
+
+
+### EXPERIMENT_METADATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | exp_id | character varying | No |  |  |
+ | exp_name | text | Yes |  |  |
+ | description | text | Yes |  |  |
+ | objective | text | Yes |  |  |
+ | reference | text | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes | now() |  |
+
+
+### EXPERIMENTAL_CONDITIONS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | experimental_condition_id | character varying(8) | No |  | primary.key                                                                     +
+ The conditions that dictate the activity of a given construct within an experiment.                                                          +
+ ex. CND00001 |
+ | substrates | ARRAY | Yes |  | foreign.key for substrate_metadata                                                                           +
+ A list of the substrates present within the experimental conditions.                                                                         +
+ ex. {bhet,mhet} |
+ | substrate_molarities | ARRAY | Yes |  | A list of the molar concentrations of the substrates with the same order as the column 'substrates'+
+ ex. {0.0125, 0.0025} |
+ | inhibitors | ARRAY | Yes |  | foreign.key for inhibitor_metadata                                                                           +
+ A list of the inhibitors present within the experimental conditions.                                                                         +
+ ex. {benzamidine, chlorogenic_acid} |
+ | inhibitor_molaries | ARRAY | Yes |  | A list of the molar concentrations of the inhibitors with the same order as the column 'inhibitors'  +
+ ex. {0.0125, 0.0025} |
+ | ph | real | Yes |  |  |
+ | temp_celsius | real | Yes |  |  |
+ | is_purified_protein | boolean | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes | now() |  |
 
 
 ### FASTAA Table
@@ -167,19 +264,32 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | nickname | character varying | No |  |  |
 
 
+### OLD_ACCESSION_PDB_URLS Table
+
+**Description:** Contains the s3 url that stores each protein’s structure according to its accession
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | text | Yes |  |  |
+ | filename | text | Yes |  |  |
+ | s3_url | text | Yes |  |  |
+
+
 ### PDB_ACCESSIONS Table
 
 **Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | pdb | character varying | No |  |  |
- | accession | character varying | Yes |  |  |
- | technique | character varying | Yes |  |  |
- | relaxed | boolean | Yes |  |  |
- | model | integer | Yes |  |  |
+ | pdb_id | character varying | No |  | Accession for the pdb | follows the format of two letters for technique, 8 digits for the batch, then _ and then the rank of the model+
+ ex. CF00000001_1 |
+ | accession | character varying | Yes |  | accession of the aa sequence | refers to fastaa |
+ | technique | character varying | Yes |  | The technique / model used to generate the structure                                                                              +
+ ex. X-ray crystallography or AlphaFold3 |
+ | relaxed | boolean | Yes |  | Relaxation of side chains to reduce steric clashes |
  | date_created | timestamp with time zone | Yes |  |  |
  | date_entered | timestamp with time zone | No | now() |  |
+ | alignment | character varying | Yes |  | Script used for alignment to a reference structure |
 
 
 ### PETADEX_LOGAN_MATCHES Table
@@ -220,7 +330,7 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | plate | character varying | No |  | Unique plate identifier with 2 letters (refers to the assay name) and 5 numbers (refers to order of plate creation) ex. HA00001 |
- | exp_name | character varying | Yes |  | Name of the experiment the plate was included in |
+ | exp_id | character varying | Yes |  | Name of the experiment the plate was included in |
  | exp_description | character varying | Yes |  | A brief description of the experiment |
  | media | character varying | Yes |  | Unique media identifier |
  | timepoint_hours | real | Yes |  | Time read after pinning |
@@ -253,20 +363,6 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | date_entered | timestamp with time zone | Yes | now() | Automatically generated |
 
 
-### RECEPTOR_METADATA Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | receptor | character varying(7) | No |  |  |
- | accession | character varying | Yes |  |  |
- | preparation_method | character varying | Yes |  |  |
- | comments | character varying | Yes |  |  |
- | date_created | timestamp with time zone | Yes |  |  |
- | date_entered | timestamp with time zone | Yes | now() |  |
-
-
 ### SEQ_COLLECTIONS Table
 
 **Description:** Contains the dataset that each sequence is associated with [pulled from]
@@ -291,17 +387,6 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | proj4text | character varying(2048) | Yes |  |  |
 
 
-### TEMP_PDB_URLS Table
-
-**Description:** Contains the s3 url that stores each protein’s structure according to its accession
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | pdb_id | text | Yes |  |  |
- | filename | text | Yes |  |  |
- | s3_url | text | Yes |  |  |
-
-
 ## Materialized Views
 
 ### ACCESSION_ACTIVITY_VIEW Materialized View
@@ -314,67 +399,27 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | readout_value | real | Yes |  |  |
  | gene | character varying | Yes |  |  |
  | plate | character varying | Yes |  |  |
+ | column | integer | Yes |  |  |
+ | row | integer | Yes |  |  |
  | media | character varying | Yes |  |  |
  | timepoint_hours | real | Yes |  |  |
+ | exp_name | character varying | Yes |  |  |
  | accession | character varying | Yes |  |  |
  | aa_sequence | character varying | Yes |  |  |
  | source | character varying | Yes |  |  |
+ | synonyms | character varying[] | Yes |  |  |
 
 
-### LOGAN_MATCHES_WITH_SRA Materialized View
+### LOGAN_MATCH_NODES_UNIQUE Materialized View
 
 **Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | child | text | Yes |  |  |
  | parent | text | Yes |  |  |
- | identity | numeric | Yes |  |  |
- | pval | numeric | Yes |  |  |
- | acc | text | Yes |  |  |
- | sample_acc | text | Yes |  |  |
- | biosample | text | Yes |  |  |
- | organism | text | Yes |  |  |
- | sra_study | text | Yes |  |  |
- | release_date | timestamp without time zone | Yes |  |  |
- | bioproject | text | Yes |  |  |
- | collection_date_sam | date | Yes |  |  |
- | geo_loc_name_country_calc | text | Yes |  |  |
- | geo_loc_name_country_continent_calc | text | Yes |  |  |
- | geo_loc_name_sam | text | Yes |  |  |
-
-
-### LOGAN_MATCHES_WITH_SRA_AND_TEMP Materialized View
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
  | child | text | Yes |  |  |
  | identity | numeric | Yes |  |  |
  | pval | numeric | Yes |  |  |
- | acc | text | Yes |  |  |
- | biosample | text | Yes |  |  |
- | organism | text | Yes |  |  |
- | sra_study | text | Yes |  |  |
- | releasedate | timestamp without time zone | Yes |  |  |
- | bioproject | text | Yes |  |  |
- | collection_date_sam | date | Yes |  |  |
- | geo_loc_name_country_calc | text | Yes |  |  |
- | geo_loc_name_country_continent_calc | text | Yes |  |  |
- | geo_loc_name_sam | text | Yes |  |  |
- | temperature | numeric | Yes |  |  |
-
-
-### WITH_BIOSAMPLE_TEMP_DATA Materialized View
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | accession | character varying | Yes |  |  |
- | biosample | text | Yes |  |  |
- | temperature | numeric | Yes |  |  |
 
 
 ### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
@@ -384,33 +429,17 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | accession | character varying | Yes |  |  |
- | aa_sequence | character varying | Yes |  |  |
- | source | character varying | Yes |  |  |
- | date_entered | timestamp with time zone | Yes |  |  |
- | genotype | character varying | Yes |  |  |
- | genotype_description | character varying | Yes |  |  |
- | synthetic | boolean | Yes |  |  |
- | parent_accessions | character varying[] | Yes |  |  |
- | parent_genes | character varying[] | Yes |  |  |
- | synonyms | character varying[] | Yes |  |  |
- | acc | text | Yes |  |  |
  | biosample | text | Yes |  |  |
  | organism | text | Yes |  |  |
- | sra_study | text | Yes |  |  |
- | releasedate | timestamp without time zone | Yes |  |  |
  | bioproject | text | Yes |  |  |
- | biosamplemodel_sam | text | Yes |  |  |
- | collection_date_sam | date | Yes |  |  |
  | geo_loc_name_country_calc | text | Yes |  |  |
  | geo_loc_name_country_continent_calc | text | Yes |  |  |
  | geo_loc_name_sam | text | Yes |  |  |
- | biosam | text | Yes |  |  |
- | attribute_name | text | Yes |  |  |
- | attribute_value | text | Yes |  |  |
  | lat_lon | geometry | Yes |  |  |
  | elevation | numeric | Yes |  |  |
  | country | text | Yes |  |  |
  | biome | text | Yes |  |  |
+ | confidence | numeric | Yes |  |  |
 
 
 ### WITH_SRA_METADATA Materialized View
@@ -441,3 +470,14 @@ Auto-generated on Thu Oct 23 15:01:01 UTC 2025
  | geo_loc_name_country_calc | text | Yes |  |  |
  | geo_loc_name_country_continent_calc | text | Yes |  |  |
  | geo_loc_name_sam | text | Yes |  |  |
+
+
+### WITH_STAT_DATA Materialized View
+
+**Description:** petadex sequences labeled with sra stat data
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | Yes |  |  |
+ | names | text[] | Yes |  |  |
+ | kmer_percs | numeric[] | Yes |  |  |
