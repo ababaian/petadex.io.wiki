@@ -13,7 +13,7 @@
 
 # Petadex Database Schema
 
-Auto-generated on Wed Nov 19 16:47:43 UTC 2025
+Auto-generated on Wed Nov 19 17:53:38 UTC 2025
 
 
 ## Tables
@@ -397,15 +397,14 @@ Auto-generated on Wed Nov 19 16:47:43 UTC 2025
 |--------|------|----------|---------|---------|
  | plasmid | character varying | Yes |  |  |
  | readout_value | real | Yes |  |  |
+ | timepoint_hours | real | Yes |  |  |
  | gene | character varying | Yes |  |  |
  | plate | character varying | Yes |  |  |
  | column | integer | Yes |  |  |
  | row | integer | Yes |  |  |
  | media | character varying | Yes |  |  |
- | timepoint_hours | real | Yes |  |  |
  | exp_name | character varying | Yes |  |  |
  | accession | character varying | Yes |  |  |
- | aa_sequence | character varying | Yes |  |  |
  | source | character varying | Yes |  |  |
  | synonyms | character varying[] | Yes |  |  |
 
@@ -420,6 +419,37 @@ Auto-generated on Wed Nov 19 16:47:43 UTC 2025
  | child | text | Yes |  |  |
  | identity | numeric | Yes |  |  |
  | pval | numeric | Yes |  |  |
+
+
+### PLATE_ACTIVITY_VIEW Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | id | integer | Yes |  |  |
+ | gene | character varying | Yes |  |  |
+ | plate | character varying | Yes |  |  |
+ | readout_value | real | Yes |  |  |
+ | measurement_type | character varying | Yes |  |  |
+ | normalization_method | character varying | Yes |  |  |
+ | colony_size | real | Yes |  |  |
+ | row | integer | Yes |  |  |
+ | column | integer | Yes |  |  |
+ | plasmid | character varying | Yes |  |  |
+ | exp_id | character varying | Yes |  |  |
+ | exp_description | character varying | Yes |  |  |
+ | media | character varying | Yes |  |  |
+ | timepoint_hours | real | Yes |  |  |
+ | temp_celsius | real | Yes |  |  |
+ | ph | real | Yes |  |  |
+ | organism | character varying | Yes |  |  |
+ | control_genes | character varying[] | Yes |  |  |
+ | operator | character varying | Yes |  |  |
+ | date_created | timestamp with time zone | Yes |  |  |
+ | date_read | timestamp with time zone | Yes |  |  |
+ | data_date_entered | timestamp with time zone | Yes |  |  |
+ | metadata_date_entered | timestamp with time zone | Yes |  |  |
 
 
 ### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
