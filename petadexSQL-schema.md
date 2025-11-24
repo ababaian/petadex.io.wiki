@@ -13,7 +13,7 @@
 
 # Petadex Database Schema
 
-Auto-generated on Wed Nov 19 17:53:38 UTC 2025
+Auto-generated on Mon Nov 24 16:49:05 UTC 2025
 
 
 ## Tables
@@ -183,6 +183,26 @@ Auto-generated on Wed Nov 19 17:53:38 UTC 2025
  | parent_accessions | ARRAY | Yes |  | The accessions used to synthesize the sequence |
  | parent_genes | ARRAY | Yes |  | The genes used to synthesize the accession  |
  | synonyms | ARRAY | Yes |  | Common names of the enzyme |
+ | in_gene_metadata | boolean | Yes |  |  |
+
+
+### FASTAA_TEST Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | No |  |  |
+ | aa_sequence | character varying | Yes |  |  |
+ | source | character varying | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes |  |  |
+ | genotype | character varying | Yes |  |  |
+ | genotype_description | character varying | Yes |  |  |
+ | synthetic | boolean | Yes |  |  |
+ | parent_accessions | ARRAY | Yes |  |  |
+ | parent_genes | ARRAY | Yes |  |  |
+ | synonyms | ARRAY | Yes |  |  |
+ | in_gene_metadata | boolean | Yes |  |  |
 
 
 ### GENE_METADATA Table
@@ -255,6 +275,20 @@ Auto-generated on Wed Nov 19 17:53:38 UTC 2025
  | updated_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
 
 
+### LOGAN_PAZY_ACCESSIONS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | protein_id | text | No |  |  |
+ | component | real | Yes |  |  |
+ | family | real | Yes |  |  |
+ | enzyme | real | Yes |  |  |
+ | mutant | real | Yes |  |  |
+ | nucleotide_accession | text | Yes |  |  |
+
+
 ### NICKNAMES_LIST Table
 
 **Description:** Unique Adjustive-Noun Nickname for each protein.primary.key | Adjective + NounFrom: https://gist.github.com/hugsy/8910dc78d208e40de42deb29e62df913#file-english-adjectives-txt
@@ -290,6 +324,29 @@ Auto-generated on Wed Nov 19 17:53:38 UTC 2025
  | date_created | timestamp with time zone | Yes |  |  |
  | date_entered | timestamp with time zone | No | now() |  |
  | alignment | character varying | Yes |  | Script used for alignment to a reference structure |
+
+
+### PETADEX_LOGAN_ALL_ENZYMES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | library_contig | text | Yes |  |  |
+ | kmer | text | Yes |  |  |
+ | component | text | Yes |  |  |
+ | family | text | Yes |  |  |
+ | enzyme | text | Yes |  |  |
+ | protein_accession | text | Yes |  |  |
+ | domain | text | Yes |  |  |
+ | orf_call | text | Yes |  |  |
+ | type | text | Yes |  |  |
+ | length | text | Yes |  |  |
+ | frame | text | Yes |  |  |
+ | start | text | Yes |  |  |
+ | stop | text | Yes |  |  |
+ | header | text | No |  |  |
+ | sequence | text | Yes |  |  |
 
 
 ### PETADEX_LOGAN_MATCHES Table
